@@ -1,23 +1,19 @@
 from django import forms
-
 from .models import Task
 
 
 class TaskForm(forms.ModelForm):
     class Meta:
-        model = Task
-        fields = ["title", "description", "is_done"]
+        model  = Task
+        fields = ["title", "description"]
         widgets = {
-            "title": forms.TextInput(
-                attrs={
-                    "placeholder": "Например: сделать домашнее задание",
-                }
-            ),
-            "description": forms.Textarea(
-                attrs={
-                    "rows": 4,
-                    "placeholder": "Описание задачи",
-                }
-            ),
-            "is_done": forms.CheckboxInput(),
+            "title": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Название задачи"
+            }),
+            "description": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3,
+                "placeholder": "Описание (необязательно)"
+            }),
         }
