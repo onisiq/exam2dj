@@ -30,6 +30,7 @@ class Task(models.Model):
 
     @property
     def duration(self):
+       
         if not self.is_done or not self.completed_at:
             return None
 
