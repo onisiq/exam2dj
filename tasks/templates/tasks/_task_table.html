@@ -1,0 +1,58 @@
+{% if tasks %}
+<table>
+  <tr>
+    <th>Название</th>
+    <th>Описание</th>
+    <th>Статус</th>
+    <th>Даты</th>
+    <th>Действия</th>
+  </tr>
+
+  {% for task in tasks %}
+  <tr>
+    <td class="{% if task.is_done %}done{% endif %}">
+      {{ task.title }}
+    </td>
+    <td>
+      {% if task.description %}
+        {{ task.description }}
+      {% else %}
+        -
+      {% endif %}
+    </td>
+    <td>
+      {% if task.is_done %}
+        Выполнено
+      {% else %}
+        Не выполнено
+      {% endif %}
+
+      <form method="post" action="{% url 'task_toggle' task.pk %}" style="margin-top: 8px;">
+        {% csrf_token %}
+        {% if task.is_done %}
+          <button class="button" type="submit">Отменить</button>
+        {% else %}
+          <button class="button button-green" type="submit">Выполнить</button>
+        {% endif %}
+      </form>
+    </td>
+    <td class="small">
+      Создано: {{ task.created_at|date:"d.m.Y H:i" }}
+
+      {% if task.is_done and task.completed_at %}
+        <br>
+        Выполнено: {{ task.completed_at|date:"d.m.Y H:i" }}
+        <br>
+        Время выполнения: {{ task.duration }}
+      {% endif %}
+    </td>
+    <td>
+      <a class="button button-blue" href="{% url 'task_edit' task.pk %}">Изменить</a>
+      <a class="button button-red" href="{% url 'task_delete' task.pk %}">Удалить</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Задач пока нет.</p>
+{% endif %}

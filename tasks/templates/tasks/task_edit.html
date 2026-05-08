@@ -1,0 +1,25 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<h3>Редактировать задачу</h3>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="form-row">
+    {{ form.title.label_tag }}
+    {{ form.title }}
+  </div>
+
+  <div class="form-row">
+    {{ form.description.label_tag }}
+    {{ form.description }}
+  </div>
+
+  <div class="form-row">
+    {{ form.is_done }}
+    {{ form.is_done.label_tag }}
+  </div>
+
+  <button class="button button-green" type="submit">Сохранить</button>
+  <a class="button" href="{% url 'task_list' %}">Назад</a>
+</form>
+{% endblock %}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eeeeee;
+      margin: 0;
+      color: #222222;
+    }
+
+    .header {
+      background: #2d6cdf;
+      color: white;
+      padding: 15px;
+    }
+
+    .header a {
+      color: white;
+      margin-right: 15px;
+    }
+
+    .container {
+      width: 900px;
+      max-width: 95%;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border: 1px solid #cccccc;
+    }
+
+    .active {
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #dddddd;
+      border: 1px solid #999999;
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .button-green {
+      background: #9be49b;
+    }
+
+    .button-red {
+      background: #ffaaaa;
+    }
+
+    .button-blue {
+      background: #b8d5ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #bbbbbb;
+      padding: 8px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #dddddd;
+    }
+
+    .done {
+      color: gray;
+      text-decoration: line-through;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #555555;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 7px;
+      box-sizing: border-box;
+      margin-top: 5px;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .progress-box {
+      border: 1px solid #999999;
+      height: 22px;
+      background: #eeeeee;
+      margin: 10px 0;
+    }
+
+    .progress-line {
+      height: 22px;
+      background: #52b852;
+      color: white;
+      text-align: center;
+      line-height: 22px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h2>Todo App</h2>
+  <a class="{% if active == 'all' %}active{% endif %}" href="{% url 'task_list' %}">Все задачи</a>
+  <a class="{% if active == 'undone' %}active{% endif %}" href="{% url 'task_undone' %}">Невыполненные</a>
+  <a class="{% if active == 'done' %}active{% endif %}" href="{% url 'task_done' %}">Выполненные</a>
+  <a href="{% url 'task_create' %}">Добавить задачу</a>
+</div>
+
+<div class="container">
+  {% if stats.total > 0 %}
+  <h3>Прогресс</h3>
+  <p>Выполнено: {{ stats.done }} из {{ stats.total }} ({{ stats.pct }}%)</p>
+  <div class="progress-box">
+    <div class="progress-line" style="width: {{ stats.pct }}%;">
+      {{ stats.pct }}%
+    </div>
+  </div>
+  <p class="small">Выполнено: {{ stats.done }} | Не выполнено: {{ stats.undone }}</p>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>
