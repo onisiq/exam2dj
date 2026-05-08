@@ -1,13 +1,26 @@
 from django.urls import path
-
-from . import views
+from .views import (
+    task_list,
+    task_done,
+    task_undone,
+    task_create,
+    task_edit,
+    task_delete,
+    task_toggle,
+)
 
 urlpatterns = [
-    path("", views.task_list, name="task_list"),
-    path("done/", views.task_done, name="task_done"),
-    path("undone/", views.task_undone, name="task_undone"),
-    path("create/", views.task_create, name="task_create"),
-    path("<int:pk>/edit/", views.task_edit, name="task_edit"),
-    path("<int:pk>/delete/", views.task_delete, name="task_delete"),
-    path("<int:pk>/toggle/", views.task_toggle, name="task_toggle"),
+    path("", task_list, name="task_list"),
+
+    path("done/", task_done, name="task_done"),
+
+    path("undone/", task_undone, name="task_undone"),
+
+    path("create/", task_create, name="task_create"),
+
+    path("edit/<int:pk>/", task_edit, name="task_edit"),
+
+    path("delete/<int:pk>/", task_delete, name="task_delete"),
+
+    path("toggle/<int:pk>/", task_toggle, name="task_toggle"),
 ]
